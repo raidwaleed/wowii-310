@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Wowii310.conjecture310",
+    "Wowii310.conjecture310_unrounded",
+    "Wowii310.subdividedStar_sharpness"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

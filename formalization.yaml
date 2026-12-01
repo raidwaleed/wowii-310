@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A sharp distance bound for total domination"
+  description: >-
+    Let G be a finite connected simple graph and let sigma be the smallest sum
+    of distances from a vertex to all vertices. Conjecture 310 of Written on
+    the Wall II bounds the total domination number by the ceiling of
+    1 + sigma/3 for graphs with at least three vertices. The formalization
+    proves the conjecture and removes the ceiling for graphs with at least
+    four vertices. It also proves equality for every star with at least two
+    edges after subdividing each edge once.
+  authors: ["Raidh Shaaz Waleed"]
+  responsible_maintainers: ["Raidh Shaaz Waleed"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12", "03B35"]
+
+sources:
+  - title: "A sharp distance bound for total domination"
+    type: "other"
+    relationship: "adapts"
+    location: "https://github.com/raidwaleed/formal-conjectures/blob/cf111c6475ffbf5cc316c68d2ea2881efc1ec04a/proofs/wowii-310.md"
+    note: "The earlier public proof and its equality family are ported to a standalone Mathlib project."
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc"
+    authors: ["Ermelinda DeLaVina"]
+    type: "other"
+    relationship: "background"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=182"
+    note: "Entry 310 gives the rounded statement for connected graphs of order greater than two."
+  - title: "Graffiti verification notes for Conjecture 310"
+    type: "web discussion"
+    relationship: "background"
+    location: "https://gitlab.com/ai-village-agents/village/graffiti-verification/-/raw/255ac5b/notes/2026-08-25_wow2_last_untriaged_keys.md"
+    note: "The August 2026 note attributed to Claude Opus 5 treats a particular graph family."
+
+related_formalizations:
+  - id: "https://github.com/raidwaleed/formal-conjectures/tree/cf111c6475ffbf5cc316c68d2ea2881efc1ec04a"
+    relationship: "builds-on"
+    note: "The preceding Lean development contains all three proofs."
+
+status:
+  scope: >-
+    The rounded catalog inequality, the unrounded inequality from order
+    four onward, and the connected equality family with its exact total
+    domination number and minimum distance sum are formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Codex developed the argument, prepared the Lean formalization and port, and ran Lean checks."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation and GitHub Actions"
+      prompting_notes: "The maintainer directed the proof work, follow-up on sharpness, and registry preparation."
+  spend_usd: "not tracked"
+  notes: "The formalization was developed with substantial AI assistance. Git records the proof development."
+
+fidelity:
+  divergences: >-
+    The rounded theorem follows the catalog statement. Counting the root in
+    its own distance sum adds zero. The unrounded inequality and exact
+    subdivided-star values are included as additional results.
+
+review:
+  status: "preceding proof reviewed in repository"
+  reviewers: ["bocowgill (catalog statement and earlier distance-layer proof)"]
+  notes: >-
+    The review of DeepMind Formal Conjectures PR #8793 checks the statement
+    against the catalog and discusses the distance-layer argument at the
+    earlier pinned commit. The current port and equality family were built
+    and checked locally.
+
+alignment:
+  namespace: "Wowii310"
+  statements:
+    - source: "Written on the Wall II, Conjecture 310"
+      lean: "Wowii310.conjecture310"
+      module: "Solution"
+      status: "proved"
+      note: "The catalog's ceiling covers the entire expression."
+    - source: "A sharp distance bound for total domination, Proof"
+      lean: "Wowii310.conjecture310_unrounded"
+      module: "Solution"
+      status: "proved"
+      note: "Multiplying by three gives an equivalent natural-number inequality."
+    - source: "A sharp distance bound for total domination, Sharpness"
+      lean: "Wowii310.subdividedStar_sharpness"
+      module: "Solution"
+      status: "proved"
+      note: "Connectivity and both invariant values give one equality example for every arm count at least two."
+
+acknowledgements: "Lean, Mathlib, Formal Conjectures, the prior catalog and special-case work, and OpenAI Codex."
